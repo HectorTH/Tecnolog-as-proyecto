@@ -1,0 +1,8 @@
+fei\parkingservice\models\ParkingSpace.class
+fei\parkingservice\dtos\MovementEntryRequest.class
+fei\parkingservice\repositories\ParkingRepository.class
+fei\parkingservice\services\ParkingService.class
+fei\parkingservice\JakartaRestConfiguration.class
+fei\parkingservice\controllers\ParkingController.class
+fei\parkingservice\resources\JakartaEE11Resource.class
+fei\parkingservice\config\MyBatisUtil.class

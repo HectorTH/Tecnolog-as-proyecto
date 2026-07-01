@@ -1,0 +1,30 @@
+services:
+  mysql-vehiculo:
+    image: mysql:8
+    container_name: mysql-vehiculo
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sicaevehiculo
+    ports:
+      - "3308:3306"
+    volumes:
+      - ./vehiculo:/docker-entrypoint-initdb.d
+      - mysql_vehiculo_data:/var/lib/mysql
+
+  vehicleservice:
+    build: ./VehicleService
+    container_name: vehicleservice
+    ports:
+      - "8081:8080"
+    environment:
+      DB_HOST: mysql-vehiculo
+      DB_PORT: 3306
+      DB_NAME: sicaevehiculo
+      DB_USER: root
+      DB_PASSWORD: root
+      JWT_SECRET: sicae_secret_key_2026_proyecto_final_seguro
+    depends_on:
+      - mysql-vehiculo
+
+volumes:
+  mysql_vehiculo_data:

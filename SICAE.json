@@ -1,0 +1,427 @@
+{
+  "v": 12,
+  "name": "SICAE",
+  "folders": [
+    {
+      "v": 12,
+      "name": "VehicleService",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "test",
+          "method": "GET",
+          "endpoint": "http://localhost:8181/VehicleService/api/vehicles/test",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "buscar vehículos por usuario",
+          "method": "GET",
+          "endpoint": "http://localhost:8181/VehicleService/api/vehicles/user/1",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjEsImlkUm9sIjoxLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwidXNlcm5hbWUiOiJhZG1pbiIsImlkVGlwb1VzdWFyaW8iOjEsInRpcG9Vc3VhcmlvIjoiRG9jZW50ZSIsImlhdCI6MTc4Mjg0NDc2OCwiZXhwIjoxNzgyODUxOTY4fQ.fUCtD-h21ZErWUx5FAlAEOfb2bL8HYQlkgNzWTdpl9A",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "registrar vehículo",
+          "method": "POST",
+          "endpoint": "http://localhost:8181/VehicleService/api/vehicles",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjEsImlkUm9sIjoxLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwidXNlcm5hbWUiOiJhZG1pbiIsImlkVGlwb1VzdWFyaW8iOjEsInRpcG9Vc3VhcmlvIjoiRG9jZW50ZSIsImlhdCI6MTc4Mjg0NDc2OCwiZXhwIjoxNzgyODUxOTY4fQ.fUCtD-h21ZErWUx5FAlAEOfb2bL8HYQlkgNzWTdpl9A",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"idUsuario\": 1,\n  \"idModelo\": 1,\n  \"placa\": \"ABC1234\",\n  \"color\": \"Rojo\",\n  \"anio\": 2020,\n  \"descripcion\": \"Vehiculo registrado en Docker ubuntu\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "actualizar vehículo",
+          "method": "PUT",
+          "endpoint": "http://localhost:8181/VehicleService/api/vehicles/1",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjEsImlkUm9sIjoxLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwidXNlcm5hbWUiOiJhZG1pbiIsImlkVGlwb1VzdWFyaW8iOjEsInRpcG9Vc3VhcmlvIjoiRG9jZW50ZSIsImlhdCI6MTc4Mjg0NDc2OCwiZXhwIjoxNzgyODUxOTY4fQ.fUCtD-h21ZErWUx5FAlAEOfb2bL8HYQlkgNzWTdpl9A",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"idUsuario\": 1,\n  \"idModelo\": 4,\n  \"placa\": \"XYZ9876\",\n  \"color\": \"Azul\",\n  \"anio\": 2021,\n  \"descripcion\": \"Vehiculo actualizado en Docker ubuntu\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "cambiar estatus vehículo",
+          "method": "PUT",
+          "endpoint": "http://localhost:8181/VehicleService/api/vehicles/1/status",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjEsImlkUm9sIjoxLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwidXNlcm5hbWUiOiJhZG1pbiIsImlkVGlwb1VzdWFyaW8iOjEsInRpcG9Vc3VhcmlvIjoiRG9jZW50ZSIsImlhdCI6MTc4Mjg0NDc2OCwiZXhwIjoxNzgyODUxOTY4fQ.fUCtD-h21ZErWUx5FAlAEOfb2bL8HYQlkgNzWTdpl9A",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"idUsuario\": 1,\n  \"estatus\": false\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authActive": true,
+        "authType": "inherit"
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    },
+    {
+      "v": 12,
+      "name": "ParkingService",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "test",
+          "method": "GET",
+          "endpoint": "http://localhost:8182/ParkingService/api/parking/test",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "consultar espacios",
+          "method": "GET",
+          "endpoint": "http://localhost:8182/ParkingService/api/parking/spaces",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjEsImlkUm9sIjoxLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwidXNlcm5hbWUiOiJhZG1pbiIsImlkVGlwb1VzdWFyaW8iOjEsInRpcG9Vc3VhcmlvIjoiRG9jZW50ZSIsImlhdCI6MTc4Mjg0NDc2OCwiZXhwIjoxNzgyODUxOTY4fQ.fUCtD-h21ZErWUx5FAlAEOfb2bL8HYQlkgNzWTdpl9A",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "registrar entrada",
+          "method": "POST",
+          "endpoint": "http://localhost:8182/ParkingService/api/parking/movements/entry",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjEsImlkUm9sIjoxLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwidXNlcm5hbWUiOiJhZG1pbiIsImlkVGlwb1VzdWFyaW8iOjEsInRpcG9Vc3VhcmlvIjoiRG9jZW50ZSIsImlhdCI6MTc4Mjg0NDc2OCwiZXhwIjoxNzgyODUxOTY4fQ.fUCtD-h21ZErWUx5FAlAEOfb2bL8HYQlkgNzWTdpl9A",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"idVehiculo\": 1,\n  \"idEspacio\": 1,\n  \"tarifaHora\": 20.00\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "registrar salida",
+          "method": "PUT",
+          "endpoint": "http://localhost:8182/ParkingService/api/parking/movements/3/exit",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjEsImlkUm9sIjoxLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwidXNlcm5hbWUiOiJhZG1pbiIsImlkVGlwb1VzdWFyaW8iOjEsInRpcG9Vc3VhcmlvIjoiRG9jZW50ZSIsImlhdCI6MTc4Mjg0NDc2OCwiZXhwIjoxNzgyODUxOTY4fQ.fUCtD-h21ZErWUx5FAlAEOfb2bL8HYQlkgNzWTdpl9A",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authActive": true,
+        "authType": "inherit"
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    },
+    {
+      "v": 12,
+      "name": "AuthService",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "test",
+          "method": "GET",
+          "endpoint": "http://localhost:3001/api/auth/test",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "login",
+          "method": "POST",
+          "endpoint": "http://localhost:3001/api/auth/login",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"username\": \"admin\",\n  \"password\": \"admin12345\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authActive": true,
+        "authType": "inherit"
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    },
+    {
+      "v": 12,
+      "name": "UserService",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "test",
+          "method": "GET",
+          "endpoint": "http://localhost:3002/api/users/test",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "ver perfil",
+          "method": "GET",
+          "endpoint": "http://localhost:3002/api/users/2",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjEsImlkUm9sIjoxLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwidXNlcm5hbWUiOiJhZG1pbiIsImlkVGlwb1VzdWFyaW8iOjEsInRpcG9Vc3VhcmlvIjoiRG9jZW50ZSIsImlhdCI6MTc4MjgzNzk0MSwiZXhwIjoxNzgyODQ1MTQxfQ.TPFNy7QEjyx5_GmuBzi7PHL1Vpm6Q7jBy8JkPbohoFM",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "registrar usuario",
+          "method": "POST",
+          "endpoint": "http://localhost:3002/api/users",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjEsImlkUm9sIjoxLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwidXNlcm5hbWUiOiJhZG1pbiIsImlkVGlwb1VzdWFyaW8iOjEsInRpcG9Vc3VhcmlvIjoiRG9jZW50ZSIsImlhdCI6MTc4MjgzNzk0MSwiZXhwIjoxNzgyODQ1MTQxfQ.TPFNy7QEjyx5_GmuBzi7PHL1Vpm6Q7jBy8JkPbohoFM",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"idRol\": 2,\n  \"idTipoUsuario\": 3,\n  \"idProgramaEducativo\": 3,\n  \"nombre\": \"Hector\",\n  \"apellidoPaterno\": \"Toral\",\n  \"apellidoMaterno\": \"Huerta\",\n  \"email\": \"hector.prueba@example.com\",\n  \"telefono\": \"2281234567\",\n  \"username\": \"hector1\",\n  \"password\": \"123456\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "editar usuario",
+          "method": "PUT",
+          "endpoint": "http://localhost:3002/api/users/2",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjEsImlkUm9sIjoxLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwidXNlcm5hbWUiOiJhZG1pbiIsImlkVGlwb1VzdWFyaW8iOjEsInRpcG9Vc3VhcmlvIjoiRG9jZW50ZSIsImlhdCI6MTc4MjgzNzk0MSwiZXhwIjoxNzgyODQ1MTQxfQ.TPFNy7QEjyx5_GmuBzi7PHL1Vpm6Q7jBy8JkPbohoFM",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"idRol\": 2,\n  \"idTipoUsuario\": 3,\n  \"idProgramaEducativo\": 3,\n  \"nombre\": \"Hector Manuel\",\n  \"apellidoPaterno\": \"Toral\",\n  \"apellidoMaterno\": \"Huerta\",\n  \"email\": \"hector.prueba2@example.com\",\n  \"telefono\": \"2287654321\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "cambiar estatus usuario",
+          "method": "PUT",
+          "endpoint": "http://localhost:3002/api/users/2/status",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjEsImlkUm9sIjoxLCJyb2wiOiJhZG1pbmlzdHJhZG9yIiwidXNlcm5hbWUiOiJhZG1pbiIsImlkVGlwb1VzdWFyaW8iOjEsInRpcG9Vc3VhcmlvIjoiRG9jZW50ZSIsImlhdCI6MTc4MjgzNzk0MSwiZXhwIjoxNzgyODQ1MTQxfQ.TPFNy7QEjyx5_GmuBzi7PHL1Vpm6Q7jBy8JkPbohoFM",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"estatus\": false\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authActive": true,
+        "authType": "inherit"
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    }
+  ],
+  "requests": [],
+  "auth": {
+    "authType": "none",
+    "authActive": true
+  },
+  "headers": [],
+  "variables": [],
+  "description": "",
+  "preRequestScript": "",
+  "testScript": ""
+}

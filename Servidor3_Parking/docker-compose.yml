@@ -1,0 +1,30 @@
+services:
+  mysql-estacionamiento:
+    image: mysql:8
+    container_name: mysql-estacionamiento
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sicaeEstacionamiento
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./estacionamiento:/docker-entrypoint-initdb.d
+      - mysql_estacionamiento_data:/var/lib/mysql
+
+  parkingservice:
+    build: ./ParkingService
+    container_name: parkingservice
+    ports:
+      - "8082:8080"
+    environment:
+      DB_HOST: mysql-estacionamiento
+      DB_PORT: 3306
+      DB_NAME: sicaeEstacionamiento
+      DB_USER: root
+      DB_PASSWORD: root
+      JWT_SECRET: sicae_secret_key_2026_proyecto_final_seguro
+    depends_on:
+      - mysql-estacionamiento
+
+volumes:
+  mysql_estacionamiento_data:

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="VehicleMapper">
+
+    <select id="findByUser" parameterType="int" resultType="VehicleFullInfo">
+        SELECT
+            idVehiculo,
+            idUsuario,
+            claveVehiculo,
+            idMarca,
+            marca,
+            idModelo,
+            modelo,
+            placa,
+            color,
+            anio,
+            descripcion,
+            CASE WHEN estatus = b'1' THEN true ELSE false END AS estatus
+        FROM vehiculofullinfo
+        WHERE idUsuario = #{idUsuario}
+    </select>
+
+    <select id="countByPlate" parameterType="string" resultType="int">
+        SELECT COUNT(*)
+        FROM vehiculo
+        WHERE placa = #{placa}
+    </select>
+
+    <select id="countByUser" parameterType="int" resultType="int">
+        SELECT COUNT(*)
+        FROM vehiculo
+        WHERE idUsuario = #{idUsuario}
+        AND estatus = 1
+    </select>
+
+    <select id="countById" parameterType="int" resultType="int">
+        SELECT COUNT(*)
+        FROM vehiculo
+        WHERE idVehiculo = #{idVehiculo}
+    </select>
+
+    <select id="countByPlateDifferentVehicle"
+            parameterType="fei.vehicleservice.dtos.VehicleRequest"
+            resultType="int">
+        SELECT COUNT(*)
+        FROM vehiculo
+        WHERE placa = #{placa}
+        AND idVehiculo != #{idVehiculo}
+    </select>
+
+    <select id="countVehicleByUser" parameterType="map" resultType="int">
+        SELECT COUNT(*)
+        FROM vehiculo
+        WHERE idVehiculo = #{idVehiculo}
+        AND idUsuario = #{idUsuario}
+    </select>
+
+    <insert id="insertVehicle"
+            parameterType="fei.vehicleservice.dtos.VehicleRequest"
+            useGeneratedKeys="true"
+            keyProperty="idVehiculo">
+        INSERT INTO vehiculo (
+            idUsuario,
+            claveVehiculo,
+            idModelo,
+            placa,
+            color,
+            anio,
+            descripcion
+        )
+        VALUES (
+            #{idUsuario},
+            #{claveVehiculo},
+            #{idModelo},
+            #{placa},
+            #{color},
+            #{anio},
+            #{descripcion}
+        )
+    </insert>
+
+    <update id="updateVehicle"
+            parameterType="fei.vehicleservice.dtos.VehicleRequest">
+        UPDATE vehiculo
+        SET
+            idModelo = #{idModelo},
+            placa = #{placa},
+            color = #{color},
+            anio = #{anio},
+            descripcion = #{descripcion}
+        WHERE idVehiculo = #{idVehiculo}
+    </update>
+
+    <update id="updateVehicleStatus" parameterType="map">
+        UPDATE vehiculo
+        SET estatus = #{estatus,jdbcType=BIT}
+        WHERE idVehiculo = #{idVehiculo}
+        AND idUsuario = #{idUsuario}
+    </update>
+
+</mapper>

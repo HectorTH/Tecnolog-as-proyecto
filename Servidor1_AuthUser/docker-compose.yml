@@ -1,0 +1,46 @@
+services:
+  postgres-usuario:
+    image: postgres:17
+    container_name: postgres-usuario
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: sicaeUsuario
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./postgres:/docker-entrypoint-initdb.d
+      - postgres_usuario_data:/var/lib/postgresql/data
+
+  authservice:
+    build: ./AuthService
+    container_name: authservice
+    ports:
+      - "3001:3000"
+    environment:
+      DB_HOST: postgres-usuario
+      DB_PORT: 5432
+      DB_NAME: sicaeUsuario
+      DB_USER: postgres
+      DB_PASSWORD: root
+      JWT_SECRET: sicae_secret_key_2026_proyecto_final_seguro
+    depends_on:
+      - postgres-usuario
+
+  userservice:
+    build: ./UserService
+    container_name: userservice
+    ports:
+      - "3002:3000"
+    environment:
+      DB_HOST: postgres-usuario
+      DB_PORT: 5432
+      DB_NAME: sicaeUsuario
+      DB_USER: postgres
+      DB_PASSWORD: root
+      JWT_SECRET: sicae_secret_key_2026_proyecto_final_seguro
+    depends_on:
+      - postgres-usuario
+
+volumes:
+  postgres_usuario_data:
